@@ -97,30 +97,74 @@ Montar uma Base de Dados Relacional
 
     5. Se aparecer master, mudar para o nome da base de dados
     6. Clicar em `execute`
-4. Repetir os passos anteriores para o ficheiro `db_schema_pre_populate.sql`
+    7. Podem aparecer alguns erros a vermelho, é normal. Podem ignorar.
+
+4. **Repetir os passos anteriores para o ficheiro `db_schema_pre_populate.sql`**
 
 5. Criar um utlizador
-    1. Executar a seguinte query, alterando as informações apropriadas
+
+    Executar a seguinte query, alterando as informações com os dados apropriados
         
-        ```sql
-        INSERT INTO profissionais VALUES
-        ('João das Couves', 'jdcouves@arscentro.min-saude.pt', null, '001122@arscentro.min-saude.pt', 0);
-        ```
+    ```sql
+    INSERT INTO profissionais VALUES
+    ('João das Couves', 'jdcouves@arscentro.min-saude.pt', null, '001122@arscentro.min-saude.pt', 0);
+    ```
 
-        NOTA: o segundo email 001122@arscentro.min-saude.pt corresponde ao username da conta profissional
-        (o que utilizam quando fazem login no Outlook). A ARS Centro utiliza o número mecanográfico para 
-        gerar os usernames, mas outras ARS usam sistemas diferentes. Para confirmarem qual é o vosso username
-        no Outlook Online cliquem na vossa foto no canto superior direito e apontem o email que lá aparece.
+    NOTA: o segundo email 001122@arscentro.min-saude.pt corresponde ao username da conta profissional
+    (o que utilizam quando fazem login no Outlook). A ARS Centro utiliza o número mecanográfico para 
+    gerar os usernames, mas outras ARS usam sistemas diferentes. Para confirmarem qual é o vosso username
+    no Outlook Online cliquem na vossa foto no canto superior direito e apontem o email que lá aparece.
 
-        ![ss8](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss8.png)
+    ![ss8](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss8.png)
 
-5. O esquema da base de dados está instalado
+6. Criar uma autoridade de saúde
 
+    Executar a seguinte query, alterando as informações com os dados apropriados
+        
+    ```sql
+    INSERT INTO autoridade_saude VALUES
+    ('João dos Nabos', null);
+    ```
 
-4. Executar a query
+6. O esquema da base de dados está instalado
 
 
 ### Teste
+
+Para testar que o esquema da base de dados foi correctamente aplicado, podem-se correr as seguintes queries:
+
+#### Query
+
+```sql
+SELECT * FROM utentes;
+```
+
+#### Output
+
+Deve aparecer uma tabela vazia.
+
+![ss9](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss9.png)
+
+
+#### Query
+
+```sql
+SELECT * FROM tipos_de_contacto;
+```
+
+#### Output
+
+![ss10](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss10.png)
+
+#### Query
+
+```sql
+SELECT * FROM profissionais;
+```
+
+#### Output
+
+![ss11](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss11.png)
 
 
 # Etapa 2: Formulários Públicos
