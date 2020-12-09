@@ -38,8 +38,20 @@ Montar uma Base de Dados Relacional
 
 ### Servidor e Base de Dados SQL
 
+1. No Portal (Quickstart Center), clique em "Set up a database"
 
+    ![ss2](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss2.png)
 
+2. Clique no botão "Create" no quadrado referente a "Build transactional apps with with Azure SQL Database"
+
+    ![ss3](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss3.png)
+
+3. Preencha o formulário de criação de base de dados da seguinte forma:
+
+    1. Resource group: clique em "Create new" e escolha o nome que quiser dar. Seleccione o nome que acabou de escrever.
+    2. Database name: dê um nome descritivo à base de dados (só caracteres alfabéticos, sem espaços, é recomendado)
+    3. Server: Clique em "create new" e preencha o mini-formulário que lhe aparecer à direita
+        1. Server name: um nome descritivo, composto por caracteres alfabeticos e traços. Vai ser o endereço do seu servidor, por isso 
 
 ### Implementação do Esquema (tabelas)
 
