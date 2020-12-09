@@ -20,6 +20,8 @@ Montar uma Base de Dados Relacional
 ## Pre-requesitos
 
 1. Ter uma conta Microsoft. Pode ser usada a conta institucional ou uma conta pessoal. (NOTA: Só foi testado com a conta institucional, mas uma conta pessoal deve funcionar na mesma)
+2. Instalar a aplicação [Microsoft SQL Server Management Studio (SSMS)][SSMS]
+
 
 ## Instruções passo a passo
 
@@ -51,9 +53,40 @@ Montar uma Base de Dados Relacional
     1. Resource group: clique em "Create new" e escolha o nome que quiser dar. Seleccione o nome que acabou de escrever.
     2. Database name: dê um nome descritivo à base de dados (só caracteres alfabéticos, sem espaços, é recomendado)
     3. Server: Clique em "create new" e preencha o mini-formulário que lhe aparecer à direita
-        1. Server name: um nome descritivo, composto por caracteres alfabeticos e traços. Vai ser o endereço do seu servidor, por isso 
+        1. Server name: composto por caracteres alfabéticos e traços `-`. Vai fazer parte do endereço do seu servidor, por isso, escolha um que faça sentido. Ex: aces-pl
+        2. Server admin login: o username que vai ser usado para aceder à BD
+        3. Password: a password que vai ser usada para aceder à base de dados. Guardar num sitio seguro pois é muito difícil recuperar
+        4. Location: Escolher, se possível West Europe
+        5. Clicar em OK
+
+        ![ss4](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss4.png)
+
+    4. Clicar em Review + Create e depois em Create
+
+4. Aguardar que a base de dados seja criada e apareça a mensagem *"Your deployment is complete"*
+
+5. Clicar em "Access resource". No ecrã seguinte, copiar o endereço do servidor e guardar num sítio à mão, vai ser preciso depois
+
+    ![ss5](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss5.png)
+
 
 ### Implementação do Esquema (tabelas)
+
+1. Fazer o download destes dois ficheiros e guarda-los numa pasta no PC:
+    * [db_schema.sql][schema1]
+    * [db_schema_pre_populate.sql][schema2]
+1. Abrir a aplicação SSMS. Se não fez o download, pode faze-lo agora [por aqui][SSMS].
+2. No ecrã de login, preencher com as informações que foram utilizadas na criação do servidor SQL
+    * Server type: Database Engine
+    * Server name: O endereço do servidor (ex: `o-meu-servidor.database.windows.net`) que guardámos no capitulo anterior
+    * Authentication: Seleccionar "SQL Server Authentication"
+    * Login: O username que escolhemos durante a criação do Servidor SQL
+    * Password: A password que escolhemos durante a criação do Servidor SQL
+
+    ![ss6](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss6.png)
+
+
+
 
 ### Teste
 
@@ -101,3 +134,6 @@ Montar uma Base de Dados Relacional
 
 [def_tuplos]: https://pt.wikipedia.org/wiki/%C3%89nuplo
 [azure_site]: https://azure.microsoft.com/pt-pt/free/search/
+[SSMS]: https://aka.ms/ssmsfullsetup
+[schema1]: https://raw.githubusercontent.com/tivie/PAP-COVID/main/database/db_schema.sql
+[schema2]: https://raw.githubusercontent.com/tivie/PAP-COVID/main/database/db_schema_pre_populate.sql
