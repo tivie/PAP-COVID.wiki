@@ -1,1 +1,1 @@
-Welcome to the PAP-COVID wiki!
+Neste wiki pode encontrar toda a informação e documentação da PAP COVID.
