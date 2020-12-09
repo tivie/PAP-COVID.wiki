@@ -17,15 +17,14 @@ Structured Query Language, ou Linguagem de Consulta Estruturada ou SQL (lê-se *
 * Permite que muitos utilizadores modifiquem a informação ao mesmo tempo, sem que ocorra *overwriting* acidental de dados
 * Tem mecanismos que asseguram a integridade de dados. Por exemplo:
     * Permite a criação de campos índice e de campos indentificadores (vulgo IDs)
-    * Impede a duplicação de dados através de campos únicos
+    * Impede a duplicação de dados através de campos UNQIUE
     * Impede a criação de registos orfãos
     * Permite especificar que campos (colunas) podem estar vazios ou não
-    * Permite especificar que o tipo de dados de cada campo (texto, número inteiro, data, data e hora, boleano, etc...)
+    * Permite especificar qo tipo de dados de cada campo (texto, número inteiro, data, data e hora, boleano, etc...)
     *...
 * entre outros
 
 Estas vantagens podem ser melhor explicadas através de um exemplo. 
-
 
 ### Exemplo
 
@@ -94,24 +93,147 @@ Table "class_resultado" {
 
 #### Permite a complexa pesquisa e manipulação de dados (através de SQL)
 
-Imaginemos que quero encontrar todos os utentes não curados, usando o critério de ter de ter um teste negativo para ser considerado curado.
-No Excel seria uma tarefa complexa que obrigaria à criação de uma tabela Pivot para relacionar os dados da tabela 1 com a tabela 2.
-E essa tabela teria de ser constantemente atualizada.
+Imaginemos que quero encontrar todos os utentes curados, usando o critério de ter o **último exame positivo há mais de 10 dias**.
 
-Numa BDR é uma tarefa muito simples, através de SQL.
+No Excel a tarefa, apesar de pouco complexa, obrigaria à utilização de fórmulares, alteração da estrutura de dados ou à criação de uma tabela/coluna nova, para conseguir filtrar os dados. Além do mais, com um grande numero de registos, como todas as fórmulas são sempre recalculadas, a folha de cálculo rapidamente se torna muito lenta. 
+
+Em contra-partida, em SQL, a tarefa é trivial.
+
+```sql
+SELECT
+  Utentes.nome,
+  Utentes.num_utente,
+  MAX(Exames.data)
+FROM
+  Exames
+LEFT JOIN Utentes ON Utentes.id = Exames.utentes_id
+WHERE
+  Exames.resultado = 1
+GROUP BY
+  Utentes.nome,
+  Utentes.num_utente
+HAVING
+  MAX(Exames.data) < CURRENT_TIMESTAMP - 10
+```
+
+Traduzindo a query para português: 
+
+```sql
+SELECT
+  Utentes.nome,
+  Utentes.num_utente,
+  MAX(Exames.data)
+FROM
+  Exames
+```
+Selecione as colunas `nome` e `num_utente` da tabela `Utentes` e o maior valor da coluna `data` da tabela `Exames`
+
+```sql
+LEFT JOIN Utentes ON Utentes.id = Exames.utentes_id
+```
+Junte os registos da tabela Utentes à Tabela Exames, associando a coluna id da tabela Utentes à coluna utentes_id da tabela Exames.
+
+```sql
+WHERE
+  Exames.resultado = 1
+```
+Onde a coluna resultado da tabela Exames for igual a 1 (positivo)
+
+```sql
+GROUP BY
+  Utentes.nome,
+  Utentes.num_utente
+```
+Agrupando os dados pelo nome e pelo num_utente (isto é, ao calcular o `MAX(Exames.data)`, encontre o valor máximo entre todos os registos quer tiverem o mesmo nome e o mesmo numero de utente)
+
+```sql
+HAVING
+  MAX(Exames.data) < CURRENT_TIMESTAMP - 10
+```
+E em que a data de exame seja inferior ao dia de hoje menos 10 dias.
+
+
+Imaginemos agora que queria encontrar todos os utentes curados, mas desta vez usando o critério de:
+ - ter, pelo menos, um exame positivo
+ - ter um exame negativo após esse exame positivo
+
+No Excel seria uma tarefa extremamente complexa, com utilização de funções de *array* e muito lenta. Em SQL, a query é um relativamente simples, muito rápida e reutilizável.
+
+```SQL
+SELECT DISTINCT
+  Exames.utentes_id,
+  Utentes.nome,
+  Utentes.num_utente,
+  MIN(Exames.data) AS data_exame_positivo,
+  com_exame_neg.data AS data_exame_negativo 
+FROM
+  Exames
+RIGHT JOIN (
+  SELECT
+    utentes_id,
+    MAX(data) as data
+  FROM
+    Exames
+  WHERE
+    Exames.resultado = 2
+  GROUP BY
+    utentes_id
+) AS com_exame_neg
+ON Exames.utentes_id = com_exame_neg.utentes_id
+LEFT JOIN Utentes
+  ON Utentes.id = Exames.utentes_id
+WHERE
+  Exames.resultado = 1
+GROUP BY
+  Exames.utentes_id,
+  Utentes.nome,
+  Utentes.num_utente,
+  com_exame_neg.data
 
 ```
 
+#### Permite que muitos utilizadores modifiquem a informação ao mesmo tempo, sem que ocorra *overwriting* acidental de dados
 
-```
+Imaginemos que temos 2 utilizadores (a Alice e o BOB) que estão a inserir/editar registos ao mesmo.
+
+**No Excel (online):**
+1. A Alice e o Bob estão a fazer alterações no documento.
+2. A Alice termina e guarda o documento.
+3. Mas o Alice tem uma internet lenta e as suas alterações demoram a ser enviadas.
+4. Se o Bob clicar em guardar antes das alterações da Alice chegarem ao servidor, as alterações do Bob podem ser anuladas pela Alice.
+
+O Excel Online tem alguns mecanismos para evitar estas situações como estas, mas nem sempre funciona, sobretudo se o documento tiver a ser alterado por muitos utilizadores em simultâneo ou tiver muitas fórmulas.
+
+**Numa BDR**:
+1. A Alice e o Bob estão a fazer alterações na base de dados.
+2. A Alice termina primeiro e guarda a alteração.
+3. A Alice tem uma internet lenta e as suas alterações demoram a ser enviadas.
+4. O Bob acaba as alterações e envia a informação ao servidor, que chega primeiro que a Alice.
+5. As alterações da Alice têm de ficar à espera que as do Bob acabem de ser processadas.
+6. Nenhuma informação é perdida (excepto se ambos estiverem a alterar exactamente o mesmo registo)
+
+Isto porque, numa BDR, existe um mecanismo de "lock" que, enquanto um registo estiver a ser alterado (geralemnte uma linha, 
+mas também pode ser feito lock de uma tabela), não pode ser acedido ou modificado por outro utilizador. 
+Isto torna as alterações sequenciais (isto é, processadas uma a uma).
 
 
+#### Tem mecanismos que asseguram a integridade de dados
 
-Se eu tentar introduzir de novo o João, que tem o nú
+##### Permite a criação de campos índice e de campos indentificadores (vulgo IDs)
 
+##### Impede a duplicação de dados através de campos UNQIUE
+Um mecanismo muito útil é a criação de colunas *UNIQUE*, isto é, que não podem ter valores repetidos. No nosso exemplo, a tabela Utentes tem uma coluna UNQIUE que é o num de utente. Isto significa que não é possível introduzir dois utentes com o mesmo número de utentes.
 
+##### Permite especificar que campos (colunas) podem estar vazios ou não
+Outro mecanismo útil é o bloqueio da remoção de registos que têm referencias noutras tabelas. No nosso exemplo, imaginemos que, acidentalmente ou não, eu tento apagar o utente joão da tabela Utentes. Como o joão tem referencias na tabela Exames, ou seja, tem exames associados ao id dele na tabela Exames, a BDR, por definição, vai dar erro e impedir essa deleção. 
+mas é possível alterar este comportamento: posso definir que quando um utente é apagado, todos os exames desse utente são também apagados.
+Qualquer que seja a estratégia que escolha, impede a criação de registos órfãos, ou seja, que haja exames que não tenham um utente associado.
 
+##### Permite especificar que campos (colunas) podem estar vazios ou não
+Torna certos campos obrigatórios. No nosso exemplo, o num_utente é obrigatório. Não é possível inserir uma pessoa sem número de utente.
 
+##### Permite especificar o tipo de dados de cada campo
+Ao obrigar os dados a ter determinado formato, impede que, por exemplo, o num de utente seja preenchido com letras. Também é possível especificar o número máximo de dígitos (para não haver números de utente com mais ou menos de 9 digitos)
 
 
 [def_tuplos]: https://pt.wikipedia.org/wiki/%C3%89nuplo
