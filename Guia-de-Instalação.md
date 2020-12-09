@@ -7,9 +7,9 @@
 
 ## Conceitos base
 
-* **Base de Dados Relacional (BDR)**: é um tipo de base de dados que assenta num modelo relacional, ou seja, em que todos os dados são representados por [tuplos][def_tuplos] (sequencias) agrupados em relações. Dito de outra forma, podemos pensar numa BDR como uma **colecção de tabelas**, em que cada linha é um registo e cada coluna é um campo (ou variável) desse registo, e em que uma ou mais colunas de uma tabela pode ter uma relação com outra tabela. As BDR têm mecanismos que asseguram a integridade dos dados e essa é uma das principais vantagens em usar uma verdadeira base de dados ao invés de, por exemplo, uma folha de cálculo do Excel. Por este tipo de base de dados usar, quase exclusivamente, a linguagem SQL para aceder e manipular os dados, **são muitas vezes chamados de Base de Dados SQL**.
+* **Base de Dados Relacional (BDR)**: é um tipo de base de dados que assenta num modelo relacional, ou seja, em que todos os dados são representados por [tuplos][def_tuplos] (sequencias) agrupados em relações. Dito de outra forma, podemos pensar numa BDR como uma **colecção de tabelas**, em que cada linha é um registo e cada coluna é um campo (ou variável) desse registo, e em que uma ou mais colunas de uma tabela pode ter uma relação com outra tabela. As BDR têm mecanismos que asseguram a integridade dos dados e essa é uma das principais vantagens em usar uma verdadeira base de dados ao invés de, por exemplo, uma folha de cálculo do Excel. Por este tipo de base de dados usar, quase exclusivamente, a linguagem SQL para aceder e manipular os dados, **são muitas vezes chamados de Base de Dados SQL**. [Mais informações aqui](https://github.com/tivie/PAP-COVID/wiki/Base-de-Dados-Relacional)
 
-* **SQL**: é a linguagem de pesquisa padrão da grande maioria das BDR. Por ser uma linguagem muito fácil de aprender e usar e permite fazer consultas complexas com relativa facilidade e rapidez.
+* **SQL**: é a linguagem de pesquisa padrão da grande maioria das BDR. Por ser uma linguagem muito fácil de aprender e usar e permite fazer consultas complexas com relativa facilidade e rapidez. [Mais informações aqui](https://github.com/tivie/PAP-COVID/wiki/Base-de-Dados-Relacional)
 
 * **Servidor**: é um equipamento (hardware) dedicado a executar aplicações e serviços dentro de uma rede. É capaz de executar um conjunto específico de programas ou protocolos para fornecer serviços para outras máquinas (clientes) dentro da rede. Por vezes, o termo Servidor também é usado para designar o software que serve um determinado serviço. Exemplo: **Um Servidor SQL pode designar o software que corre uma ou mais base de dados SQL ou a máquina (hardware) onde esse software foi instalado.**
 
@@ -17,7 +17,7 @@
 
 ## Pre-requesitos
 
-1. Ter uma conta microsoft. Pode ser usada a conta institucional ou uma conta pessoal. (NOTA: Só foi testado com a conta institucional, mas uma conta pessoal deve funcionar na mesma)
+1. Ter uma conta Microsoft. Pode ser usada a conta institucional ou uma conta pessoal. (NOTA: Só foi testado com a conta institucional, mas uma conta pessoal deve funcionar na mesma)
 
 ## Instruções passo a passo
 
