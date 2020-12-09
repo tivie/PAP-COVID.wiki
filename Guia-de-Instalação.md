@@ -75,7 +75,9 @@ Montar uma Base de Dados Relacional
 1. Fazer o download destes dois ficheiros e guarda-los numa pasta no PC:
     * [db_schema.sql][schema1]
     * [db_schema_pre_populate.sql][schema2]
+
 1. Abrir a aplicação SSMS. Se não fez o download, pode faze-lo agora [por aqui][SSMS].
+
 2. No ecrã de login, preencher com as informações que foram utilizadas na criação do servidor SQL
     * Server type: Database Engine
     * Server name: O endereço do servidor (ex: `o-meu-servidor.database.windows.net`) que guardámos no capitulo anterior
@@ -85,7 +87,37 @@ Montar uma Base de Dados Relacional
 
     ![ss6](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss6.png)
 
+3. Abrir o ficheiro `db_schema.sql` no SQL Server Management Studio (SSMS)
+    1. Ir ao menu File > Open > File (ou, em alternativa, pressionar `CTRL + O`)
+    2. Escolher o ficheiro `db_schema.sql` na pasta onde foi guardado
+    3. Se aparecer um diálogo "Inconsistent Line Endings" escolher Unix (LF) no dropdown e clicar ok
+    4. Assegurar que, na barra de tarefas, no dropdown mesmo antes do comando "Executar" aparece o nome da base de dados e não master
+        
+        ![ss7](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss7.png)
 
+    5. Se aparecer master, mudar para o nome da base de dados
+    6. Clicar em `execute`
+4. Repetir os passos anteriores para o ficheiro `db_schema_pre_populate.sql`
+
+5. Criar um utlizador
+    1. Executar a seguinte query, alterando as informações apropriadas
+        
+        ```sql
+        INSERT INTO profissionais VALUES
+        ('João das Couves', 'jdcouves@arscentro.min-saude.pt', null, '001122@arscentro.min-saude.pt', 0);
+        ```
+
+        NOTA: o segundo email 001122@arscentro.min-saude.pt corresponde ao username da conta profissional
+        (o que utilizam quando fazem login no Outlook). A ARS Centro utiliza o número mecanográfico para 
+        gerar os usernames, mas outras ARS usam sistemas diferentes. Para confirmarem qual é o vosso username
+        no Outlook Online cliquem na vossa foto no canto superior direito e apontem o email que lá aparece.
+
+        ![ss8](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss8.png)
+
+5. O esquema da base de dados está instalado
+
+
+4. Executar a query
 
 
 ### Teste
