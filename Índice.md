@@ -1,5 +1,3 @@
-# Índice
-
 1. [Guia de Instalação][1]
 
 
