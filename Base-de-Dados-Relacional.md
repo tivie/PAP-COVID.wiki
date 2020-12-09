@@ -2,7 +2,7 @@
 
 Uma **Base de Dados** é uma coleção organizadas e estruturadas de dados que se relacionam entre eles. Uma base de dados devidamente estruturada permite o acesso a informações precisas e atualizadas.
 
-Uma **Base de Dados Relacional (BDR)** é um tipo de base de dados que assenta num modelo relacional, ou seja, em que todos os dados são representados por [tuplos][1] (sequencias) agrupados em relações. Dito de outra forma, podemos pensar numa BDR como uma **colecção de tabelas**, em que cada linha é um registo e cada coluna é um campo (ou variável) desse registo, e em que uma ou mais colunas de uma tabela pode ter uma relação com outra tabela.
+Uma **Base de Dados Relacional (BDR)** é um tipo de base de dados que assenta num modelo relacional, ou seja, em que todos os dados são representados por [tuplos][def_tuplos] (sequencias) agrupados em relações. Dito de outra forma, podemos pensar numa BDR como uma **colecção de tabelas**, em que cada linha é um registo e cada coluna é um campo (ou variável) desse registo, e em que uma ou mais colunas de uma tabela pode ter uma relação com outra tabela.
 
 As BDR têm mecanismos que asseguram a integridade dos dados e essa é uma das principais vantagens em usar uma verdadeira base de dados ao invés de, por exemplo, uma folha de cálculo do Excel.
 
@@ -108,3 +108,10 @@ Numa BDR é uma tarefa muito simples, através de SQL.
 
 
 Se eu tentar introduzir de novo o João, que tem o nú
+
+
+
+
+
+
+[def_tuplos]: https://pt.wikipedia.org/wiki/%C3%89nuplo
