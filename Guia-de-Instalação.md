@@ -4,6 +4,8 @@
 # Etapa 1: Base de Dados
 
 ## Objetivo
+Montar uma Base de Dados Relacional
+
 
 ## Conceitos base
 
@@ -23,7 +25,21 @@
 
 ### Conta no AZURE
 
+1. Aceder a este [link][azure_site] e clicar no botão verde "Iniciar gratuitamente"
+
+2. Preencher o formulário com dados reais (o telefone tem de ser um número onde possam receber SMS)
+
+    ![ss1](https://raw.githubusercontent.com/tivie/PAP-COVID/main/.github/wiki-ss1.png)
+
+3. Quando pedir a verificação por cartão de crédito, crie um mbway com 1 euro e preencha com os dados desse cartão
+
+4. Aceite o contrato e a sua conta está criada.
+
+
 ### Servidor e Base de Dados SQL
+
+
+
 
 ### Implementação do Esquema (tabelas)
 
