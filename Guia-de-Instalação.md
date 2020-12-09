@@ -7,15 +7,17 @@
 
 ## Conceitos base
 
-**Base de Dados Relacional (BDR)**: é um tipo de base de dados que assenta num modelo relacional, ou seja, em que todos os dados são representados por [tuplos][def_tuplos] (sequencias) agrupados em relações. Dito de outra forma, podemos pensar numa BDR como uma **colecção de tabelas**, em que cada linha é um registo e cada coluna é um campo (ou variável) desse registo, e em que uma ou mais colunas de uma tabela pode ter uma relação com outra tabela. As BDR têm mecanismos que asseguram a integridade dos dados e essa é uma das principais vantagens em usar uma verdadeira base de dados ao invés de, por exemplo, uma folha de cálculo do Excel. Por este tipo de base de dados usar, quase exclusivamente, a linguagem SQL para aceder e manipular os dados, **são muitas vezes chamados de Base de Dados SQL**.
+* **Base de Dados Relacional (BDR)**: é um tipo de base de dados que assenta num modelo relacional, ou seja, em que todos os dados são representados por [tuplos][def_tuplos] (sequencias) agrupados em relações. Dito de outra forma, podemos pensar numa BDR como uma **colecção de tabelas**, em que cada linha é um registo e cada coluna é um campo (ou variável) desse registo, e em que uma ou mais colunas de uma tabela pode ter uma relação com outra tabela. As BDR têm mecanismos que asseguram a integridade dos dados e essa é uma das principais vantagens em usar uma verdadeira base de dados ao invés de, por exemplo, uma folha de cálculo do Excel. Por este tipo de base de dados usar, quase exclusivamente, a linguagem SQL para aceder e manipular os dados, **são muitas vezes chamados de Base de Dados SQL**.
 
-**SQL**: é a linguagem de pesquisa padrão da grande maioria das BDR. Por ser uma linguagem muito fácil de aprender e usar e permite fazer consultas complexas com relativa facilidade e rapidez.
+* **SQL**: é a linguagem de pesquisa padrão da grande maioria das BDR. Por ser uma linguagem muito fácil de aprender e usar e permite fazer consultas complexas com relativa facilidade e rapidez.
 
-**Servidor**: é um equipamento (hardware) dedicado a executar aplicações e serviços dentro de uma rede. É capaz de executar um conjunto específico de programas ou protocolos para fornecer serviços para outras máquinas (clientes) dentro da rede. Por vezes, o termo Servidor também é usado para designar o software que serve um determinado serviço. Exemplo: **Um Servidor SQL pode designar o software que corre uma ou mais base de dados SQL ou a máquina (hardware) onde esse software foi instalado.**
+* **Servidor**: é um equipamento (hardware) dedicado a executar aplicações e serviços dentro de uma rede. É capaz de executar um conjunto específico de programas ou protocolos para fornecer serviços para outras máquinas (clientes) dentro da rede. Por vezes, o termo Servidor também é usado para designar o software que serve um determinado serviço. Exemplo: **Um Servidor SQL pode designar o software que corre uma ou mais base de dados SQL ou a máquina (hardware) onde esse software foi instalado.**
 
-**AZURE**: é uma plataforma destinada à execução de aplicativos e serviços, baseada nos conceitos da computação em nuvem (*cloud*). À data da elaboração deste documento, a AZURE estava a [**oferecer 12 meses gratuitos de serviços**][azure_site], nomeadamente de Servidor SQL e Base de Dados SQL.
+* **AZURE**: é uma plataforma destinada à execução de aplicativos e serviços, baseada nos conceitos da computação em nuvem (*cloud*). À data da elaboração deste documento, a AZURE estava a [**oferecer 12 meses gratuitos de serviços**][azure_site], nomeadamente de Servidor SQL e Base de Dados SQL.
 
 ## Pre-requesitos
+
+1. Ter uma conta microsoft. Pode ser usada a conta institucional ou uma conta pessoal. (NOTA: Só foi testado com a conta institucional, mas uma conta pessoal deve funcionar na mesma)
 
 ## Instruções passo a passo
 
